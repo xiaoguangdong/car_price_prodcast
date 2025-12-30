@@ -33,9 +33,9 @@ print("=" * 60)
 print("\n[1] 加载数据...")
 
 # 训练数据（空格分隔）
-train_df = pd.read_csv('used_car_train_20200313.csv', sep=' ')
+train_df = pd.read_csv('../data/used_car_train_20200313.csv', sep=' ')
 # 测试数据A（空格分隔）
-test_df = pd.read_csv('used_car_testA_20200313.csv', sep=' ')
+test_df = pd.read_csv('../data/used_car_testA_20200313.csv', sep=' ')
 
 print(f"训练集大小: {train_df.shape}")
 print(f"测试集大小: {test_df.shape}")
@@ -287,7 +287,7 @@ submission = pd.DataFrame({
 })
 
 # 保存结果
-output_file = 'userd_car_price_price1.csv'
+output_file = '../data/userd_car_price_price1.csv'
 submission.to_csv(output_file, index=False)
 
 print(f"\n预测结果已保存到: {output_file}")

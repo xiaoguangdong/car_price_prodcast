@@ -30,7 +30,7 @@ print("[1] 检查数据读取格式")
 print("=" * 80)
 
 # 读取原始文件的前几行来检查格式
-with open('used_car_train_20200313.csv', 'r') as f:
+with open('../data/used_car_train_20200313.csv', 'r') as f:
     print("\n训练集前3行（原始）:")
     for i, line in enumerate(f):
         if i < 3:
@@ -38,7 +38,7 @@ with open('used_car_train_20200313.csv', 'r') as f:
         else:
             break
 
-with open('used_car_testA_20200313.csv', 'r') as f:
+with open('../data/used_car_testA_20200313.csv', 'r') as f:
     print("\n测试集A前3行（原始）:")
     for i, line in enumerate(f):
         if i < 3:
@@ -46,7 +46,7 @@ with open('used_car_testA_20200313.csv', 'r') as f:
         else:
             break
 
-with open('used_car_testB_20200421.csv', 'r') as f:
+with open('../data/used_car_testB_20200421.csv', 'r') as f:
     print("\n测试集B前3行（原始）:")
     for i, line in enumerate(f):
         if i < 3:
@@ -59,10 +59,10 @@ print("\n" + "=" * 80)
 print("[2] 加载数据")
 print("=" * 80)
 
-train_df = pd.read_csv('used_car_train_20200313.csv', sep=' ')
-test_a_df = pd.read_csv('used_car_testA_20200313.csv', sep=' ')
-test_b_df = pd.read_csv('used_car_testB_20200421.csv', sep=' ')
-sample_submit = pd.read_csv('used_car_sample_submit.csv')
+train_df = pd.read_csv('../data/used_car_train_20200313.csv', sep=' ')
+test_a_df = pd.read_csv('../data/used_car_testA_20200313.csv', sep=' ')
+test_b_df = pd.read_csv('../data/used_car_testB_20200421.csv', sep=' ')
+sample_submit = pd.read_csv('../data/used_car_sample_submit.csv')
 
 print(f"\n训练集形状: {train_df.shape}")
 print(f"测试集A形状: {test_a_df.shape}")
@@ -79,7 +79,7 @@ print("\n" + "=" * 80)
 print("[3] 检查我们提交的预测结果")
 print("=" * 80)
 
-our_submit = pd.read_csv('userd_car_price_price1.csv')
+our_submit = pd.read_csv('../data/userd_car_price_price1.csv')
 print(f"\n我们的提交形状: {our_submit.shape}")
 print(f"我们的SaleID范围: {our_submit['SaleID'].min()} - {our_submit['SaleID'].max()}")
 print(f"\n预测价格统计:")

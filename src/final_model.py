@@ -38,8 +38,8 @@ print("=" * 80)
 
 # ========== 1. 数据加载 ==========
 print("\n[1] 加载数据...")
-train_df = pd.read_csv('used_car_train_20200313.csv', sep=' ')
-test_df = pd.read_csv('used_car_testB_20200421.csv', sep=' ')  # 使用TestB!
+train_df = pd.read_csv('../data/used_car_train_20200313.csv', sep=' ')
+test_df = pd.read_csv('../data/used_car_testB_20200421.csv', sep=' ')  # 使用TestB!
 print(f"训练集: {train_df.shape}, 测试集: {test_df.shape}")
 
 # ========== 2. 特征工程 ==========
@@ -261,7 +261,7 @@ submission = pd.DataFrame({
     'price': np.round(test_preds).astype(int)
 })
 
-submission.to_csv('userd_car_price_price1.csv', index=False)
+submission.to_csv('../data/userd_car_price_price1.csv', index=False)
 print(f"已保存到: userd_car_price_price1.csv")
 print(f"预测统计: mean={test_preds.mean():.2f}, median={np.median(test_preds):.2f}")
 
